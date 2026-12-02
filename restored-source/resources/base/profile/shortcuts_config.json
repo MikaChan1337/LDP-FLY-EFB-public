@@ -1,0 +1,1 @@
+{"shortcuts":[{"icon":"$media:16777220","wants":[{"abilityName":"EntryAbility","moduleName":"entry","bundleName":"com.example.ldpflyefb","parameters":{"shortCutKey":"FlightPlanPage"}}],"label":"$string:16777225","shortcutId":"id_flyplan"}]}

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DirectionalLayout
+    xmlns:ohos="http://schemas.huawei.com/res/ohos"
+    ohos:width="match_parent"
+    ohos:height="match_parent"
+    ohos:orientation="vertical"
+    ohos:padding="16vp">
+
+    <Text
+        ohos:id="$+id/widget_title"
+        ohos:width="match_parent"
+        ohos:height="wrap_content"
+        ohos:text="在线状态实况窗"
+        ohos:text_size="24fp"
+        ohos:text_color="#ffffff"
+        ohos:background_element="#1e1e1e"/>
+
+    <ListContainer
+        ohos:id="$+id/notification_list"
+        ohos:width="match_parent"
+        ohos:height="match_parent"
+        ohos:item_margin="5vp"/>
+
+</DirectionalLayout>

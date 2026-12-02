@@ -1,0 +1,1 @@
+{"forms":[{"uiSyntax":"arkts","isDynamic":true,"src":"./ets/widget/pages/WidgetCard.ets","displayName":"$string:16777256","description":"$string:16777255","colorMode":"auto","supportDimensions":["2*2","2*4"],"isDefault":true,"renderingMode":"autoColor","defaultDimension":"2*2","name":"widget","window":{"designWidth":720,"autoDesignWidth":true},"updateEnabled":false}]}

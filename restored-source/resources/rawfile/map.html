@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>LDP FLY 航空地图</title>
+    <link rel="stylesheet" href="https://aips.siniswift.com/sdk/sdk.style.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Roboto", Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        #map {
+            width: 100%;
+            height: 100vh;
+        }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+
+    <script src="https://aips.siniswift.com/sdk/nav-sdk.min.js"></script>
+    <script>
+        let sdk;
+
+        // 初始化地图
+        async function initMap() {
+            sdk = new navMap.MapSDK({
+                container: "map",
+                center: [116.3974, 39.9093],
+                zoom: 5,
+                maxZoom: 16.5,
+            });
+
+            sdk.on("loadComplete", () => {
+                console.log("地图加载完成");
+                
+                // 设置卫星地图样式
+                setSatelliteStyle();
+                
+                // 添加所有航空图层
+                addAviationLayers();
+            });
+        }
+
+        // 设置卫星地图样式
+        function setSatelliteStyle() {
+            try {
+                // 添加 Esri 卫星图源
+                const sourceId = 'esri-satellite';
+                const layerId = 'esri-satellite-layer';
+                
+                if (sdk.map.getLayer(layerId)) {
+                    sdk.map.removeLayer(layerId);
+                }
+                if (sdk.map.getSource(sourceId)) {
+                    sdk.map.removeSource(sourceId);
+                }
+                
+                sdk.map.addSource(sourceId, {
+                    type: 'raster',
+                    tiles: [
+                        'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'
+                    ],
+                    tileSize: 256
+                });
+                
+                const firstLayerId = sdk.map.getStyle().layers[0].id;
+                
+                sdk.map.addLayer({
+                    id: layerId,
+                    type: 'raster',
+                    source: sourceId,
+                    minzoom: 0,
+                    maxzoom: 19
+                }, firstLayerId);
+                
+                console.log('卫星地图已启用');
+            } catch (error) {
+                console.error('设置卫星地图失败:', error);
+            }
+        }
+
+        // 添加航空图层
+        function addAviationLayers() {
+            // 内置航空图层列表
+            const layers = [
+                "amm",           // AMM机场图
+                "airline",       // 航路
+                "airport",       // 机场
+                "vor",           // VOR导航台
+                "ndb",           // NDB导航台
+                "controlled",    // 管制空域
+                "restricted",    // 限制空域
+                "airspace"       // 空域
+            ];
+            
+            layers.forEach(layerId => {
+                try {
+                    sdk.addBuiltInLayer(layerId);
+                    console.log(`已添加图层: ${layerId}`);
+                } catch (e) {
+                    console.error(`添加图层 ${layerId} 失败:`, e);
+                }
+            });
+        }
+
+        // 启动
+        initMap();
+    </script>
+</body>
+</html>
